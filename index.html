@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Mystic-Fun d'Audrey™</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1b1124;
+      color: #fdf9ff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+    }
+    h2 {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-top: 0;
+      margin-bottom: 24px;
+      color: #e7c8ff;
+    }
+    .card {
+      background: rgba(30, 18, 46, 0.95);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .question {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .options input {
+      margin-right: 6px;
+      accent-color: #f973c9;
+    }
+    button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #f973c9;
+      border: none;
+      border-radius: 999px;
+      color: #240c2f;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(249, 115, 200, 0.6);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(249, 115, 200, 0.8);
+    }
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 14px rgba(249, 115, 200, 0.6);
+    }
+    #result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid rgba(34, 197, 160, 0.5);
+      display: none;
+    }
+    #result-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+    #result-score {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #a5f3fc;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: #c4b5fd;
+      opacity: 0.9;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.15);
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) {
+      .card {
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Test Mystic-Fun d'Audrey™</h1>
+    <h2>Spiritualité, lunes & yoga — avec un brin de sarcasme cosmique ✨</h2>
+
+    <form id="quiz-form">
+      <!-- Q1 -->
+      <div class="card">
+        <div class="question">
+          1. Quand on te parle de « Mercure rétrograde », tu penses…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q1" value="1" />
+            A) « Ok… c’est encore la faute à Mercure si je suis en retard ? »
+          </label>
+          <label>
+            <input type="radio" name="q1" value="3" />
+            B) « Aaaah oui, j’ai senti l’énergie bouger ! »
+          </label>
+          <label>
+            <input type="radio" name="q1" value="2" />
+            C) « Rétro… grade ? Comme mes notes au secondaire ? »
+          </label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="card">
+        <div class="question">
+          2. Ta relation avec la lune ?
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q2" value="1" />
+            A) Je la trouve belle, pis c’est ben correct.
+          </label>
+          <label>
+            <input type="radio" name="q2" value="3" />
+            B) Je synchronise mon énergie avec chaque phase.
+          </label>
+          <label>
+            <input type="radio" name="q2" value="2" />
+            C) Je me transforme un peu à la pleine lune… mais juste si je manque de sommeil.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="card">
+        <div class="question">
+          3. Une séance de yoga parfaite, c’est…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q3" value="1" />
+            A) Relax, aucune posture qui brise ma colonne.
+          </label>
+          <label>
+            <input type="radio" name="q3" value="3" />
+            B) Un flow complet : respiration, chakras, aura… la totale.
+          </label>
+          <label>
+            <input type="radio" name="q3" value="2" />
+            C) Le shavasana (le moment où tu fais le mort sur le sol).
+          </label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="card">
+        <div class="question">
+          4. Ton rituel du matin « spirituel », c’est…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q4" value="1" />
+            A) Un café. C’est spirituel, ça.
+          </label>
+          <label>
+            <input type="radio" name="q4" value="3" />
+            B) Méditation + intention du jour + respiration.
+          </label>
+          <label>
+            <input type="radio" name="q4" value="2" />
+            C) Ouvrir les yeux et négocier mentalement 10 minutes de snooze.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="card">
+        <div class="question">
+          5. Quand quelqu’un dit « j’ai senti une énergie bizarre », tu…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q5" value="1" />
+            A) Te questionnes : café décaf ?
+          </label>
+          <label>
+            <input type="radio" name="q5" value="3" />
+            B) Prends ça super au sérieux.
+          </label>
+          <label>
+            <input type="radio" name="q5" value="2" />
+            C) Réponds « c’est peut-être juste mon chien ».
+          </label>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="card">
+        <div class="question">
+          6. L’idée d’aligner tes chakras te fait penser à…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q6" value="1" />
+            A) Un garage où on aligne des roues.
+          </label>
+          <label>
+            <input type="radio" name="q6" value="3" />
+            B) Une nécessité vitale pour rester centrée.
+          </label>
+          <label>
+            <input type="radio" name="q6" value="2" />
+            C) Un bon prétexte pour se faire masser.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="card">
+        <div class="question">
+          7. La spiritualité pour toi, c’est surtout…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q7" value="1" />
+            A) Rester zen même quand ça veut pas.
+          </label>
+          <label>
+            <input type="radio" name="q7" value="3" />
+            B) Une connexion profonde avec l’univers.
+          </label>
+          <label>
+            <input type="radio" name="q7" value="2" />
+            C) Un vibe chill avec un peu d’encens.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="card">
+        <div class="question">
+          8. La pleine lune te rend…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q8" value="1" />
+            A) Normale.
+          </label>
+          <label>
+            <input type="radio" name="q8" value="3" />
+            B) Hyper intuitive, vibrante et « dans ton flow ».
+          </label>
+          <label>
+            <input type="radio" name="q8" value="2" />
+            C) Faim. Toujours faim.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="card">
+        <div class="question">
+          9. Si on te propose un cours de yoga aérien…
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q9" value="1" />
+            A) Je passe. Trop de risques de finir en chandelle involontaire.
+          </label>
+          <label>
+            <input type="radio" name="q9" value="3" />
+            B) Oui ! Je veux voler comme une déesse.
+          </label>
+          <label>
+            <input type="radio" name="q9" value="2" />
+            C) Je filme les autres qui se plantent.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="card">
+        <div class="question">
+          10. Ton mantra de vie ?
+        </div>
+        <div class="options">
+          <label>
+            <input type="radio" name="q10" value="1" />
+            A) « Ça va bien aller. »
+          </label>
+          <label>
+            <input type="radio" name="q10" value="3" />
+            B) « Je me connecte à mon essence profonde. »
+          </label>
+          <label>
+            <input type="radio" name="q10" value="2" />
+            C) « Où est mon café ? »
+          </label>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" onclick="calculateScore()">Voir mon résultat 🔮</button>
+      </div>
+    </form>
+
+    <div id="result">
+      <div class="tag" id="result-tag">Vibe mystique</div>
+      <div id="result-title"></div>
+      <div id="result-score"></div>
+      <div id="result-text"></div>
+    </div>
+
+    <div class="footer">
+      Test 100% non scientifique, 100% vibes. ✨
+    </div>
+  </div>
+
+  <script>
+    function calculateScore() {
+      const form = document.getElementById("quiz-form");
+      const totalQuestions = 10;
+      let score = 0;
+      let answered = 0;
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const q = form.querySelector(`input[name="q${i}"]:checked`);
+        if (q) {
+          answered++;
+          score += parseInt(q.value, 10);
+        }
+      }
+
+      if (answered < totalQuestions) {
+        alert("Réponds à toutes les questions avant de voir ton résultat, belle âme. 😇");
+        return;
+      }
+
+      const resultBox = document.getElementById("result");
+      const titleEl = document.getElementById("result-title");
+      const scoreEl = document.getElementById("result-score");
+      const textEl = document.getElementById("result-text");
+      const tagEl = document.getElementById("result-tag");
+
+      let title = "";
+      let text = "";
+      let tag = "";
+
+      if (score >= 10 && score <= 15) {
+        title = "⭐ Spirituelle pragmatique";
+        tag = "Team café & zen";
+        text =
+          "Tu crois à l’énergie… quand ça t’arrange. Tu vibres plus avec un bon café qu’avec la pleine lune. " +
+          "Tu fais du yoga surtout pour survivre au quotidien. Un beau mélange terre-à-terre + petit côté mystique cute. " +
+          "L’équivalent humain d’un encens à la vanille.";
+      } else if (score >= 16 && score <= 23) {
+        title = "🌕 Louve lunaire en semi-liberté";
+        tag = "Intuition activée";
+        text =
+          "T’es pas dans une secte, mais t’es clairement dans le fan club des cristaux. " +
+          "Tu sens les vibes, les énergies, les phases lunaires, les chakras… mais tu restes fonctionnelle dans la société. " +
+          "Tu es la personne qui dit : « Je sais pas pourquoi… mais je le sens », et le pire… c’est que t’as souvent raison.";
+      } else if (score >= 24 && score <= 30) {
+        title = "✨ Grande Prêtresse du Cosmos";
+        tag = "Full sorcière lumineuse";
+        text =
+          "Mercure a probablement peur de toi. Tu connais la lune mieux que ton propre calendrier. " +
+          "Tes chakras sont plus alignés que les roues d’un char sortant du garage. " +
+          "On te considère officiellement comme une autorité cosmique non certifiée. " +
+          "Si quelqu’un a besoin d’un rituel, d’une lecture d’énergie ou d’un signe de l’univers… c’est vers toi qu’il se tourne.";
+      } else {
+        title = "Erreur cosmique (ou bug du formulaire)";
+        tag = "Score étrange";
+        text =
+          "Le score ne tombe pas dans une catégorie prévue. Soit tu viens d’une autre dimension, soit tu as hacké le quiz. " +
+          "Dans les deux cas, respect.";
+      }
+
+      titleEl.textContent = title;
+      scoreEl.textContent = "Score total : " + score + " / 30";
+      textEl.textContent = text;
+      tagEl.textContent = tag;
+      resultBox.style.display = "block";
+      resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>
